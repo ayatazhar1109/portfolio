@@ -573,21 +573,26 @@
       background: #7dd3fc;
     }
 
-    /* CERTIFICATIONS */
+    /* CERTIFICATIONS (4-CARD 2x2 GRID FOR BALANCE) */
     .certs-grid {
       display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 16px;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 18px;
     }
 
     .cert-card {
       background: var(--gradient-surface);
       border: 1px solid var(--border-subtle);
       border-radius: var(--radius-md);
-      padding: 22px;
+      padding: 24px;
       display: flex;
       flex-direction: column;
       justify-content: space-between;
+      transition: border-color 0.2s ease;
+    }
+
+    .cert-card:hover {
+      border-color: var(--border-highlight);
     }
 
     .cert-top {
@@ -610,17 +615,18 @@
       color: var(--text-muted);
       text-transform: uppercase;
       letter-spacing: 0.04em;
+      text-align: right;
     }
 
     .cert-card h3 {
-      font-size: 1.02rem;
+      font-size: 1.05rem;
       font-weight: 600;
       margin-bottom: 8px;
       color: var(--text-primary);
     }
 
     .cert-card p {
-      font-size: 0.83rem;
+      font-size: 0.85rem;
       color: var(--text-secondary);
     }
 
@@ -700,11 +706,10 @@
     @media (max-width: 960px) {
       .about-layout, .projects-grid { grid-template-columns: 1fr; }
       .skills-layout { grid-template-columns: repeat(2, 1fr); }
-      .certs-grid { grid-template-columns: 1fr; }
     }
 
-    @media (max-width: 600px) {
-      .skills-layout { grid-template-columns: 1fr; }
+    @media (max-width: 640px) {
+      .skills-layout, .certs-grid { grid-template-columns: 1fr; }
       .nav-links { gap: 14px; }
       .status-bar { flex-direction: column; align-items: flex-start; gap: 6px; }
       .hero { padding: 48px 0 44px; }
@@ -797,8 +802,8 @@
             <div class="metric-label">Trusted Sites &amp;<br>Batch URL Scanning</div>
           </div>
           <div class="metric-card">
-            <div class="metric-value">4+</div>
-            <div class="metric-label">Credentials &amp;<br>Experience</div>
+            <div class="metric-value">5+</div>
+            <div class="metric-label">Credentials &amp;<br>Programs</div>
           </div>
         </div>
       </div>
@@ -874,7 +879,7 @@
       </div>
     </section>
 
-    <!-- EXPERIENCE (Only Cyber Security Analyst Internship) -->
+    <!-- EXPERIENCE -->
     <section id="experience">
       <div class="section-header">
         <div class="section-label">03 // Experience</div>
@@ -964,7 +969,7 @@
       </div>
     </section>
 
-    <!-- CERTIFICATIONS -->
+    <!-- CERTIFICATIONS & TRAINING (4 Cards, 2x2 balanced grid) -->
     <section id="certifications">
       <div class="section-header">
         <div class="section-label">05 // Credentials</div>
@@ -1007,6 +1012,19 @@
             <h3>Google AI Essentials</h3>
             <p>
               Foundational AI concepts, responsible AI practices, and practical AI applications in real-world workflows.
+            </p>
+          </div>
+        </div>
+
+        <div class="cert-card">
+          <div>
+            <div class="cert-top">
+              <span class="cert-index">04</span>
+              <span class="cert-provider">U.S. Embassy Islamabad</span>
+            </div>
+            <h3>English Access Scholarship Program</h3>
+            <p>
+              Issued Nov 2025 · A 400-hour English proficiency, leadership, and confidence-building program at COMSATS University (CUIW), May 2024 to Nov 2025.
             </p>
           </div>
         </div>
