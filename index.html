@@ -6,7 +6,7 @@
   <title>Ayat Azhar — Cybersecurity & Generative AI</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Syne:wght@600;700;800&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
   <style>
     :root {
       --bg-base: #060911;
@@ -40,8 +40,8 @@
     body {
       background-color: var(--bg-base);
       background-image:
-        radial-gradient(ellipse 80% 50% at 50% -15%, rgba(56, 189, 248, 0.13), transparent 70%),
-        radial-gradient(ellipse 60% 40% at 85% 15%, rgba(129, 140, 248, 0.09), transparent 70%);
+        radial-gradient(ellipse 70% 45% at 50% -10%, rgba(56, 189, 248, 0.11), transparent 70%),
+        radial-gradient(ellipse 50% 35% at 85% 15%, rgba(129, 140, 248, 0.08), transparent 70%);
       color: var(--text-primary);
       font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
       line-height: 1.65;
@@ -50,7 +50,7 @@
     }
 
     .container {
-      max-width: 1140px;
+      max-width: 1120px;
       margin: 0 auto;
       padding: 0 28px;
     }
@@ -62,12 +62,12 @@
       z-index: 100;
       backdrop-filter: blur(16px);
       -webkit-backdrop-filter: blur(16px);
-      background: rgba(6, 9, 17, 0.8);
+      background: rgba(6, 9, 17, 0.82);
       border-bottom: 1px solid var(--border-subtle);
     }
 
     .nav-inner {
-      max-width: 1140px;
+      max-width: 1120px;
       margin: 0 auto;
       padding: 16px 28px;
       display: flex;
@@ -77,9 +77,9 @@
 
     .nav-brand {
       font-family: 'JetBrains Mono', monospace;
-      font-size: 0.82rem;
+      font-size: 0.8rem;
       font-weight: 600;
-      letter-spacing: 0.12em;
+      letter-spacing: 0.1em;
       color: var(--text-primary);
       text-decoration: none;
       display: flex;
@@ -98,7 +98,7 @@
     .nav-links {
       display: flex;
       align-items: center;
-      gap: 28px;
+      gap: 26px;
       list-style: none;
     }
 
@@ -107,7 +107,7 @@
       text-decoration: none;
       font-size: 0.82rem;
       font-weight: 500;
-      letter-spacing: 0.04em;
+      letter-spacing: 0.02em;
       transition: color 0.2s ease;
     }
 
@@ -122,7 +122,7 @@
       border-bottom: 1px solid var(--border-subtle);
       font-family: 'JetBrains Mono', monospace;
       font-size: 0.68rem;
-      letter-spacing: 0.1em;
+      letter-spacing: 0.08em;
       text-transform: uppercase;
       color: var(--text-muted);
     }
@@ -141,19 +141,19 @@
       box-shadow: 0 0 8px var(--accent-emerald);
     }
 
-    /* HERO SECTION */
+    /* HERO SECTION — COMPACT, PROFESSIONAL */
     .hero {
-      padding: 84px 0 72px;
+      padding: 72px 0 64px;
     }
 
     .hero-eyebrow {
       font-family: 'JetBrains Mono', monospace;
-      font-size: 0.75rem;
+      font-size: 0.74rem;
       font-weight: 500;
-      letter-spacing: 0.14em;
+      letter-spacing: 0.12em;
       text-transform: uppercase;
       color: var(--accent-cyan);
-      margin-bottom: 20px;
+      margin-bottom: 18px;
       display: inline-flex;
       align-items: center;
       gap: 10px;
@@ -162,19 +162,19 @@
     .hero-eyebrow::before {
       content: "";
       display: inline-block;
-      width: 24px;
+      width: 20px;
       height: 1px;
       background: var(--accent-cyan);
     }
 
     .hero-title {
-      font-family: 'Syne', sans-serif;
-      font-size: clamp(3.4rem, 9vw, 7.5rem);
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-size: clamp(2.8rem, 6vw, 4.8rem);
       font-weight: 800;
-      line-height: 0.94;
-      letter-spacing: -0.02em;
+      line-height: 1.02;
+      letter-spacing: -0.03em;
       text-transform: uppercase;
-      margin-bottom: 28px;
+      margin-bottom: 22px;
     }
 
     .hero-title .line-primary {
@@ -185,26 +185,26 @@
     .hero-title .line-secondary {
       display: block;
       color: transparent;
-      -webkit-text-stroke: 1.5px rgba(248, 250, 252, 0.45);
+      -webkit-text-stroke: 1.2px rgba(248, 250, 252, 0.5);
     }
 
     .hero-badges {
       display: flex;
       flex-wrap: wrap;
       gap: 10px;
-      margin-bottom: 44px;
+      margin-bottom: 36px;
     }
 
     .badge {
       font-family: 'JetBrains Mono', monospace;
-      font-size: 0.72rem;
+      font-size: 0.7rem;
       font-weight: 500;
-      padding: 6px 14px;
+      padding: 6px 13px;
       border-radius: 999px;
       border: 1px solid var(--border-subtle);
       background: rgba(17, 25, 44, 0.7);
       color: var(--text-secondary);
-      letter-spacing: 0.04em;
+      letter-spacing: 0.03em;
     }
 
     .badge.highlight {
@@ -225,13 +225,13 @@
       align-items: flex-end;
       gap: 32px;
       flex-wrap: wrap;
-      padding-top: 32px;
+      padding-top: 28px;
       border-top: 1px solid var(--border-subtle);
     }
 
     .hero-statement {
       max-width: 540px;
-      font-size: 1.02rem;
+      font-size: 0.98rem;
       color: var(--text-secondary);
       font-weight: 400;
     }
@@ -252,12 +252,12 @@
       align-items: center;
       justify-content: center;
       gap: 8px;
-      padding: 12px 22px;
+      padding: 11px 20px;
       border-radius: var(--radius-sm);
       font-family: 'JetBrains Mono', monospace;
-      font-size: 0.78rem;
+      font-size: 0.75rem;
       font-weight: 600;
-      letter-spacing: 0.05em;
+      letter-spacing: 0.04em;
       text-transform: uppercase;
       text-decoration: none;
       transition: all 0.2s ease;
@@ -287,50 +287,50 @@
 
     /* SECTIONS */
     section {
-      padding: 84px 0;
+      padding: 76px 0;
       border-top: 1px solid var(--border-subtle);
     }
 
     .section-header {
-      margin-bottom: 44px;
+      margin-bottom: 38px;
     }
 
     .section-label {
       font-family: 'JetBrains Mono', monospace;
-      font-size: 0.72rem;
+      font-size: 0.7rem;
       font-weight: 600;
-      letter-spacing: 0.14em;
+      letter-spacing: 0.12em;
       text-transform: uppercase;
       color: var(--accent-cyan);
-      margin-bottom: 12px;
+      margin-bottom: 10px;
     }
 
     .section-title {
-      font-family: 'Syne', sans-serif;
-      font-size: clamp(2rem, 4.5vw, 3.2rem);
-      font-weight: 700;
-      letter-spacing: -0.01em;
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-size: clamp(1.75rem, 3.8vw, 2.6rem);
+      font-weight: 800;
+      letter-spacing: -0.02em;
       text-transform: uppercase;
-      line-height: 1.05;
+      line-height: 1.1;
     }
 
     .section-title span {
       color: var(--text-muted);
-      font-weight: 600;
+      font-weight: 700;
     }
 
     /* ABOUT + METRICS */
     .about-layout {
       display: grid;
       grid-template-columns: 1.25fr 0.75fr;
-      gap: 48px;
+      gap: 40px;
       align-items: start;
     }
 
     .about-copy p {
       color: var(--text-secondary);
-      font-size: 1rem;
-      margin-bottom: 18px;
+      font-size: 0.96rem;
+      margin-bottom: 16px;
     }
 
     .about-copy p:last-child { margin-bottom: 0; }
@@ -339,49 +339,51 @@
     .metrics-grid {
       display: grid;
       grid-template-columns: 1fr;
-      gap: 14px;
+      gap: 12px;
     }
 
     .metric-card {
       background: var(--gradient-surface);
       border: 1px solid var(--border-subtle);
       border-radius: var(--radius-md);
-      padding: 20px 24px;
+      padding: 18px 22px;
       display: flex;
       justify-content: space-between;
       align-items: center;
     }
 
     .metric-value {
-      font-family: 'Syne', sans-serif;
-      font-size: 2rem;
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-size: 1.75rem;
       font-weight: 800;
       color: var(--accent-cyan);
       line-height: 1;
+      letter-spacing: -0.02em;
     }
 
     .metric-label {
       font-family: 'JetBrains Mono', monospace;
-      font-size: 0.72rem;
+      font-size: 0.68rem;
       color: var(--text-secondary);
       text-transform: uppercase;
-      letter-spacing: 0.06em;
+      letter-spacing: 0.04em;
       text-align: right;
       max-width: 180px;
+      line-height: 1.4;
     }
 
     /* SKILLS GRID */
     .skills-layout {
       display: grid;
       grid-template-columns: repeat(4, 1fr);
-      gap: 18px;
+      gap: 16px;
     }
 
     .skill-card {
       background: var(--gradient-surface);
       border: 1px solid var(--border-subtle);
       border-radius: var(--radius-md);
-      padding: 24px;
+      padding: 22px;
       transition: border-color 0.2s ease;
     }
 
@@ -393,8 +395,8 @@
       display: flex;
       align-items: center;
       gap: 10px;
-      margin-bottom: 18px;
-      padding-bottom: 14px;
+      margin-bottom: 16px;
+      padding-bottom: 12px;
       border-bottom: 1px solid var(--border-subtle);
     }
 
@@ -411,9 +413,9 @@
 
     .skill-card h3 {
       font-family: 'JetBrains Mono', monospace;
-      font-size: 0.78rem;
+      font-size: 0.74rem;
       font-weight: 600;
-      letter-spacing: 0.08em;
+      letter-spacing: 0.06em;
       text-transform: uppercase;
       color: var(--text-primary);
     }
@@ -421,12 +423,12 @@
     .skill-list {
       display: flex;
       flex-direction: column;
-      gap: 10px;
+      gap: 9px;
       list-style: none;
     }
 
     .skill-list li {
-      font-size: 0.86rem;
+      font-size: 0.84rem;
       color: var(--text-secondary);
       display: flex;
       align-items: center;
@@ -436,21 +438,21 @@
     .skill-list li::before {
       content: "▸";
       color: var(--text-muted);
-      font-size: 0.75rem;
+      font-size: 0.72rem;
     }
 
-    /* PROJECTS (BENTO STYLE) */
+    /* PROJECTS */
     .projects-grid {
       display: grid;
       grid-template-columns: 1fr 1fr;
-      gap: 24px;
+      gap: 20px;
     }
 
     .project-card {
       background: var(--gradient-surface);
       border: 1px solid var(--border-subtle);
       border-radius: var(--radius-lg);
-      padding: 32px;
+      padding: 28px;
       display: flex;
       flex-direction: column;
       justify-content: space-between;
@@ -481,16 +483,16 @@
       display: flex;
       justify-content: space-between;
       align-items: center;
-      margin-bottom: 16px;
+      margin-bottom: 14px;
     }
 
     .project-tag {
       font-family: 'JetBrains Mono', monospace;
-      font-size: 0.68rem;
+      font-size: 0.65rem;
       font-weight: 600;
-      letter-spacing: 0.08em;
+      letter-spacing: 0.06em;
       text-transform: uppercase;
-      padding: 4px 10px;
+      padding: 4px 9px;
       border-radius: 4px;
       background: rgba(56, 189, 248, 0.1);
       color: var(--accent-cyan);
@@ -499,34 +501,35 @@
 
     .project-number {
       font-family: 'JetBrains Mono', monospace;
-      font-size: 0.75rem;
+      font-size: 0.72rem;
       color: var(--text-muted);
     }
 
     .project-card h3 {
-      font-family: 'Syne', sans-serif;
-      font-size: 1.55rem;
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-size: 1.35rem;
       font-weight: 700;
-      margin-bottom: 12px;
+      letter-spacing: -0.01em;
+      margin-bottom: 10px;
       color: var(--text-primary);
     }
 
     .project-card p {
       color: var(--text-secondary);
-      font-size: 0.93rem;
-      margin-bottom: 20px;
+      font-size: 0.9rem;
+      margin-bottom: 18px;
     }
 
     .project-tech {
       display: flex;
       flex-wrap: wrap;
-      gap: 8px;
-      margin-bottom: 24px;
+      gap: 7px;
+      margin-bottom: 20px;
     }
 
     .project-tech span {
       font-family: 'JetBrains Mono', monospace;
-      font-size: 0.7rem;
+      font-size: 0.68rem;
       padding: 4px 8px;
       border-radius: 4px;
       background: rgba(148, 163, 184, 0.08);
@@ -538,16 +541,16 @@
       display: flex;
       flex-wrap: wrap;
       gap: 10px;
-      padding-top: 18px;
+      padding-top: 16px;
       border-top: 1px solid var(--border-subtle);
     }
 
     .project-links a {
       font-family: 'JetBrains Mono', monospace;
-      font-size: 0.72rem;
+      font-size: 0.7rem;
       font-weight: 600;
       text-decoration: none;
-      padding: 8px 14px;
+      padding: 8px 13px;
       border-radius: var(--radius-sm);
       border: 1px solid var(--border-subtle);
       color: var(--text-primary);
@@ -574,14 +577,14 @@
     .certs-grid {
       display: grid;
       grid-template-columns: repeat(3, 1fr);
-      gap: 18px;
+      gap: 16px;
     }
 
     .cert-card {
       background: var(--gradient-surface);
       border: 1px solid var(--border-subtle);
       border-radius: var(--radius-md);
-      padding: 24px;
+      padding: 22px;
       display: flex;
       flex-direction: column;
       justify-content: space-between;
@@ -591,80 +594,81 @@
       display: flex;
       justify-content: space-between;
       align-items: flex-start;
-      margin-bottom: 16px;
+      margin-bottom: 14px;
     }
 
     .cert-index {
       font-family: 'JetBrains Mono', monospace;
-      font-size: 0.72rem;
+      font-size: 0.7rem;
       color: var(--accent-cyan);
       font-weight: 600;
     }
 
     .cert-provider {
       font-family: 'JetBrains Mono', monospace;
-      font-size: 0.68rem;
+      font-size: 0.65rem;
       color: var(--text-muted);
       text-transform: uppercase;
-      letter-spacing: 0.06em;
+      letter-spacing: 0.04em;
     }
 
     .cert-card h3 {
-      font-size: 1.08rem;
+      font-size: 1.02rem;
       font-weight: 600;
-      margin-bottom: 10px;
+      margin-bottom: 8px;
       color: var(--text-primary);
     }
 
     .cert-card p {
-      font-size: 0.85rem;
+      font-size: 0.83rem;
       color: var(--text-secondary);
     }
 
     /* CONTACT */
     .contact-panel {
       background:
-        radial-gradient(circle at 50% 0%, rgba(56, 189, 248, 0.14), transparent 65%),
+        radial-gradient(circle at 50% 0%, rgba(56, 189, 248, 0.12), transparent 65%),
         var(--gradient-surface);
       border: 1px solid var(--border-subtle);
       border-radius: var(--radius-lg);
-      padding: 64px 32px;
+      padding: 56px 28px;
       text-align: center;
     }
 
     .contact-panel .section-label {
-      margin-bottom: 14px;
+      margin-bottom: 12px;
     }
 
     .contact-panel h2 {
-      font-family: 'Syne', sans-serif;
-      font-size: clamp(2rem, 5vw, 3.6rem);
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-size: clamp(1.75rem, 4vw, 2.8rem);
       font-weight: 800;
+      letter-spacing: -0.02em;
       text-transform: uppercase;
-      line-height: 1.05;
-      margin-bottom: 16px;
+      line-height: 1.08;
+      margin-bottom: 14px;
     }
 
     .contact-panel p {
       color: var(--text-secondary);
-      max-width: 520px;
-      margin: 0 auto 32px;
-      font-size: 0.98rem;
+      max-width: 500px;
+      margin: 0 auto 28px;
+      font-size: 0.94rem;
     }
 
     .contact-actions {
       display: flex;
       justify-content: center;
       flex-wrap: wrap;
-      gap: 12px;
+      gap: 10px;
     }
 
     .contact-actions a {
       font-family: 'JetBrains Mono', monospace;
-      font-size: 0.78rem;
+      font-size: 0.74rem;
       font-weight: 600;
       text-decoration: none;
-      padding: 12px 22px;
+      padding: 11px 18px;
       border-radius: var(--radius-sm);
       border: 1px solid var(--border-subtle);
       background: rgba(6, 9, 17, 0.6);
@@ -679,7 +683,7 @@
     }
 
     footer {
-      padding: 28px 0;
+      padding: 26px 0;
       border-top: 1px solid var(--border-subtle);
       display: flex;
       justify-content: space-between;
@@ -687,9 +691,9 @@
       flex-wrap: wrap;
       gap: 12px;
       font-family: 'JetBrains Mono', monospace;
-      font-size: 0.7rem;
+      font-size: 0.68rem;
       color: var(--text-muted);
-      letter-spacing: 0.04em;
+      letter-spacing: 0.03em;
     }
 
     /* RESPONSIVE */
@@ -701,16 +705,15 @@
 
     @media (max-width: 600px) {
       .skills-layout { grid-template-columns: 1fr; }
-      .nav-links { gap: 16px; }
+      .nav-links { gap: 14px; }
       .status-bar { flex-direction: column; align-items: flex-start; gap: 6px; }
-      .hero { padding: 56px 0 48px; }
-      section { padding: 60px 0; }
+      .hero { padding: 48px 0 44px; }
+      section { padding: 56px 0; }
     }
   </style>
 </head>
 <body>
 
-  <!-- NAV -->
   <header class="navbar">
     <div class="nav-inner">
       <a href="#" class="nav-brand">
@@ -728,7 +731,6 @@
   </header>
 
   <main class="container">
-    <!-- STATUS STRIP -->
     <div class="status-bar">
       <div class="status-item">
         <span class="pulse-dot"></span>
@@ -737,7 +739,6 @@
       <div>Open to Internships &amp; Collaborations</div>
     </div>
 
-    <!-- HERO -->
     <section class="hero" style="border-top: none;">
       <div class="hero-eyebrow">Cybersecurity × Generative AI</div>
       <h1 class="hero-title">
@@ -764,7 +765,6 @@
       </div>
     </section>
 
-    <!-- ABOUT -->
     <section id="about">
       <div class="section-header">
         <div class="section-label">01 // Profile</div>
@@ -801,7 +801,6 @@
       </div>
     </section>
 
-    <!-- SKILLS -->
     <section id="skills">
       <div class="section-header">
         <div class="section-label">02 // Capabilities</div>
@@ -871,7 +870,6 @@
       </div>
     </section>
 
-    <!-- PROJECTS -->
     <section id="projects">
       <div class="section-header">
         <div class="section-label">03 // Selected Work</div>
@@ -879,7 +877,6 @@
       </div>
 
       <div class="projects-grid">
-        <!-- Project 1 -->
         <article class="project-card">
           <div>
             <div class="project-meta">
@@ -903,7 +900,6 @@
           </div>
         </article>
 
-        <!-- Project 2 -->
         <article class="project-card">
           <div>
             <div class="project-meta">
@@ -931,7 +927,6 @@
       </div>
     </section>
 
-    <!-- CERTIFICATIONS -->
     <section id="certifications">
       <div class="section-header">
         <div class="section-label">04 // Credentials</div>
@@ -980,7 +975,6 @@
       </div>
     </section>
 
-    <!-- CONTACT -->
     <section id="contact">
       <div class="contact-panel">
         <div class="section-label">05 // Get In Touch</div>
@@ -996,12 +990,10 @@
       </div>
     </section>
 
-    <!-- FOOTER -->
     <footer>
       <span>© 2026 AYAT AZHAR — CYBERSECURITY &amp; AI</span>
       <span>DESIGNED &amp; DEPLOYED ON GITHUB PAGES</span>
     </footer>
-    
   </main>
 
 </body>
