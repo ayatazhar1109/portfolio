@@ -1,608 +1,712 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="description" content="Ayat Azhar — Cybersecurity and Generative AI student. Projects: PhishGuard Pro, AI Cybersecurity SOC Agent." />
-    <title>Ayat Azhar | Cybersecurity & AI Portfolio</title>
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
-    <style>
-        :root {
-            --bg-color: #08090c;
-            --surface-color: #101217;
-            --surface-hover: #161a21;
-            --border-color: #232830;
-            --text-primary: #f0f3f6;
-            --text-secondary: #8b949e;
-            --text-dim: #6e7681;
-            --accent-color: #00d4ff;
-            --accent-glow: rgba(0, 212, 255, 0.12);
-            --accent-subtle: rgba(0, 212, 255, 0.08);
-            --success-color: #3fb950;
-        }
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Ayat Azhar | Cybersecurity & Generative AI</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #070b12;
+    --bg-2: #0c1322;
+    --card: #111a2e;
+    --line: rgba(148, 163, 184, 0.18);
+    --text: #f1f5f9;
+    --muted: #94a3b8;
+    --cyan: #22d3ee;
+    --violet: #8b5cf6;
+    --amber: #f59e0b;
+    --emerald: #10b981;
+    --grad: linear-gradient(120deg, #22d3ee 0%, #6366f1 50%, #a855f7 100%);
+  }
 
-        * { margin: 0; padding: 0; box-sizing: border-box; }
-        html { scroll-behavior: smooth; }
-        body {
-            font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
-            background-color: var(--bg-color);
-            color: var(--text-primary);
-            line-height: 1.7;
-            -webkit-font-smoothing: antialiased;
-        }
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body {
+    background:
+      radial-gradient(circle at 15% 10%, rgba(34, 211, 238, 0.12), transparent 35%),
+      radial-gradient(circle at 85% 25%, rgba(139, 92, 246, 0.14), transparent 40%),
+      radial-gradient(circle at 50% 90%, rgba(245, 158, 11, 0.06), transparent 35%),
+      var(--bg);
+    color: var(--text);
+    font-family: 'Inter', sans-serif;
+    line-height: 1.6;
+    overflow-x: hidden;
+  }
 
-        .container { max-width: 1140px; margin: 0 auto; padding: 0 24px; }
+  /* subtle grid overlay */
+  body::before {
+    content: "";
+    position: fixed;
+    inset: 0;
+    background-image:
+      linear-gradient(rgba(148,163,184,0.04) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(148,163,184,0.04) 1px, transparent 1px);
+    background-size: 64px 64px;
+    pointer-events: none;
+    z-index: 0;
+  }
 
-        /* --- Navigation --- */
-        nav {
-            position: sticky; top: 0; z-index: 100;
-            background: rgba(8, 9, 12, 0.8);
-            backdrop-filter: blur(20px);
-            border-bottom: 1px solid var(--border-color);
-            padding: 18px 0;
-        }
-        nav .container { display: flex; justify-content: space-between; align-items: center; }
-        nav .brand {
-            font-size: 1.15em; font-weight: 800; color: var(--text-primary);
-            letter-spacing: -0.5px;
-        }
-        nav .brand span { color: var(--accent-color); }
-        nav ul { display: flex; gap: 32px; list-style: none; }
-        nav ul a {
-            color: var(--text-secondary); text-decoration: none;
-            font-size: 0.88em; font-weight: 500;
-            transition: color 0.2s ease;
-            letter-spacing: 0.2px;
-        }
-        nav ul a:hover { color: var(--accent-color); }
+  .wrap {
+    max-width: 1180px;
+    margin: 0 auto;
+    padding: 0 28px;
+    position: relative;
+    z-index: 1;
+  }
 
-        /* --- Hero --- */
-        header {
-            padding: 120px 0 100px;
-            position: relative;
-            overflow: hidden;
-        }
-        header::before {
-            content: '';
-            position: absolute;
-            top: -200px; left: 50%;
-            width: 800px; height: 800px;
-            background: radial-gradient(circle, var(--accent-glow) 0%, transparent 70%);
-            transform: translateX(-50%);
-            z-index: -1;
-            pointer-events: none;
-        }
-        .hero-label {
-            display: inline-flex; align-items: center; gap: 10px;
-            background: var(--accent-subtle);
-            border: 1px solid rgba(0, 212, 255, 0.2);
-            color: var(--accent-color);
-            padding: 6px 16px; border-radius: 100px;
-            font-size: 0.78em; font-weight: 700;
-            text-transform: uppercase;
-            letter-spacing: 1.5px;
-            margin-bottom: 28px;
-        }
-        header h1 {
-            font-size: 5.5em; font-weight: 800;
-            letter-spacing: -3px;
-            margin-bottom: 20px;
-            line-height: 1;
-            max-width: 900px;
-        }
-        header h1 span { color: var(--accent-color); }
-        header .subtitle {
-            font-size: 1.15em; color: var(--text-secondary);
-            font-weight: 400;
-            max-width: 700px;
-            margin-bottom: 40px;
-        }
-        .hero-actions { display: flex; gap: 14px; flex-wrap: wrap; }
-        .btn {
-            display: inline-flex; align-items: center; gap: 8px;
-            padding: 14px 28px; border-radius: 8px;
-            text-decoration: none; font-weight: 600;
-            font-size: 0.95em;
-            transition: all 0.2s ease;
-            border: 1px solid transparent;
-        }
-        .btn-primary {
-            background: var(--accent-color); color: var(--bg-color);
-        }
-        .btn-primary:hover {
-            background: #00bce0;
-            transform: translateY(-2px);
-            box-shadow: 0 10px 30px var(--accent-glow);
-        }
-        .btn-ghost {
-            background: transparent;
-            border-color: var(--border-color);
-            color: var(--text-primary);
-        }
-        .btn-ghost:hover {
-            border-color: var(--accent-color);
-            color: var(--accent-color);
-        }
+  /* NAV */
+  header.nav {
+    position: sticky;
+    top: 0;
+    z-index: 50;
+    backdrop-filter: blur(12px);
+    background: rgba(7, 11, 18, 0.78);
+    border-bottom: 1px solid var(--line);
+  }
+  .nav-inner {
+    max-width: 1180px;
+    margin: 0 auto;
+    padding: 16px 28px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+  .brand {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.85rem;
+    letter-spacing: 2px;
+    color: var(--cyan);
+    text-transform: uppercase;
+  }
+  .nav-links {
+    display: flex;
+    gap: 26px;
+    list-style: none;
+  }
+  .nav-links a {
+    color: var(--muted);
+    text-decoration: none;
+    font-size: 0.8rem;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    transition: color 0.2s;
+  }
+  .nav-links a:hover { color: var(--text); }
 
-        /* --- Section Base --- */
-        section { padding: 80px 0; }
-        .section-header { margin-bottom: 48px; }
-        .section-label {
-            font-size: 0.72em; font-weight: 700;
-            text-transform: uppercase; letter-spacing: 2.5px;
-            color: var(--accent-color);
-            margin-bottom: 12px;
-        }
-        h2 {
-            font-size: 2.4em; font-weight: 800;
-            letter-spacing: -1px;
-            line-height: 1.15;
-            max-width: 700px;
-        }
+  /* STATUS BAR */
+  .status-bar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 14px 0;
+    border-bottom: 1px solid var(--line);
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.72rem;
+    letter-spacing: 1.5px;
+    color: var(--muted);
+    text-transform: uppercase;
+  }
+  .dot {
+    display: inline-block;
+    width: 8px; height: 8px;
+    border-radius: 50%;
+    background: var(--emerald);
+    margin-right: 8px;
+    box-shadow: 0 0 10px var(--emerald);
+  }
 
-        /* --- About --- */
-        .about-grid {
-            display: grid;
-            grid-template-columns: 1fr 1fr;
-            gap: 48px;
-            align-items: start;
-        }
-        .about-text p { font-size: 1.05em; color: var(--text-secondary); margin-bottom: 20px; }
-        .about-text strong { color: var(--text-primary); font-weight: 600; }
-        .about-stats { display: grid; gap: 16px; }
-        .stat-card {
-            background: var(--surface-color);
-            border: 1px solid var(--border-color);
-            border-radius: 10px;
-            padding: 22px 26px;
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            transition: border-color 0.2s ease;
-        }
-        .stat-card:hover { border-color: var(--accent-color); }
-        .stat-label { font-size: 0.85em; color: var(--text-secondary); }
-        .stat-value { font-size: 1.1em; font-weight: 700; color: var(--accent-color); }
+  /* HERO */
+  .hero {
+    min-height: 78vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    padding: 70px 0 50px;
+  }
+  .eyebrow {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.75rem;
+    letter-spacing: 3px;
+    color: var(--cyan);
+    text-transform: uppercase;
+    margin-bottom: 18px;
+  }
+  .hero h1 {
+    font-family: 'Anton', sans-serif;
+    font-size: clamp(4.2rem, 13vw, 10.5rem);
+    line-height: 0.88;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    font-weight: 400;
+  }
+  .hero h1 .solid { color: #ffffff; display: block; }
+  .hero h1 .outline {
+    display: block;
+    color: transparent;
+    -webkit-text-stroke: 2px var(--cyan);
+    text-stroke: 2px var(--cyan);
+  }
+  .hero-sub {
+    margin-top: 26px;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 14px;
+    align-items: center;
+  }
+  .pill {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.75rem;
+    padding: 6px 14px;
+    border-radius: 999px;
+    border: 1px solid var(--line);
+    background: rgba(17, 26, 46, 0.75);
+    color: var(--text);
+    letter-spacing: 1px;
+  }
+  .pill.cyan { border-color: rgba(34,211,238,0.45); color: var(--cyan); }
+  .pill.violet { border-color: rgba(139,92,246,0.45); color: #c4b5fd; }
+  .pill.amber { border-color: rgba(245,158,11,0.45); color: #fcd34d; }
 
-        /* --- Skills --- */
-        .skills-grid {
-            display: grid;
-            grid-template-columns: repeat(3, 1fr);
-            gap: 24px;
-        }
-        .skill-column {
-            background: var(--surface-color);
-            border: 1px solid var(--border-color);
-            border-radius: 12px;
-            padding: 28px;
-            transition: border-color 0.25s ease, transform 0.25s ease;
-        }
-        .skill-column:hover {
-            border-color: var(--accent-color);
-            transform: translateY(-4px);
-        }
-        .skill-column h3 {
-            font-size: 0.78em; font-weight: 700;
-            text-transform: uppercase; letter-spacing: 1.5px;
-            color: var(--accent-color);
-            margin-bottom: 18px;
-        }
-        .skill-column ul { list-style: none; }
-        .skill-column li {
-            font-size: 0.92em;
-            color: var(--text-secondary);
-            padding: 6px 0;
-            border-bottom: 1px solid rgba(35, 40, 48, 0.5);
-        }
-        .skill-column li:last-child { border-bottom: none; }
+  .hero-bottom {
+    margin-top: 64px;
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-end;
+    gap: 30px;
+    flex-wrap: wrap;
+  }
+  .who {
+    max-width: 480px;
+  }
+  .who h4 {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.72rem;
+    letter-spacing: 2px;
+    color: var(--amber);
+    text-transform: uppercase;
+    margin-bottom: 8px;
+  }
+  .who p { color: var(--muted); font-size: 0.95rem; }
+  .hero-btns { display: flex; gap: 12px; flex-wrap: wrap; }
+  .btn {
+    display: inline-block;
+    padding: 12px 22px;
+    font-size: 0.78rem;
+    font-family: 'JetBrains Mono', monospace;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    text-decoration: none;
+    border-radius: 4px;
+    transition: all 0.2s ease;
+  }
+  .btn-primary {
+    background: var(--grad);
+    color: #060a12;
+    font-weight: 700;
+  }
+  .btn-primary:hover { transform: translateY(-2px); box-shadow: 0 10px 30px rgba(99,102,241,0.35); }
+  .btn-ghost {
+    border: 1px solid var(--line);
+    color: var(--text);
+  }
+  .btn-ghost:hover { border-color: var(--cyan); color: var(--cyan); }
 
-        /* --- Projects --- */
-        .project-card {
-            background: var(--surface-color);
-            border: 1px solid var(--border-color);
-            border-radius: 14px;
-            padding: 40px;
-            margin-bottom: 28px;
-            transition: border-color 0.25s ease, transform 0.25s ease;
-            position: relative;
-            overflow: hidden;
-        }
-        .project-card::before {
-            content: '';
-            position: absolute;
-            top: 0; left: 0;
-            width: 100%; height: 3px;
-            background: linear-gradient(90deg, var(--accent-color), transparent);
-        }
-        .project-card:hover {
-            border-color: var(--accent-color);
-            transform: translateY(-4px);
-        }
-        .project-number {
-            font-size: 0.72em; font-weight: 700;
-            letter-spacing: 2px;
-            color: var(--text-dim);
-            margin-bottom: 12px;
-        }
-        .project-card h3 {
-            font-size: 1.6em; font-weight: 700;
-            letter-spacing: -0.5px;
-            margin-bottom: 10px;
-        }
-        .project-tags {
-            font-size: 0.82em; color: var(--accent-color);
-            font-weight: 500;
-            margin-bottom: 20px;
-            letter-spacing: 0.3px;
-        }
-        .project-card p {
-            font-size: 0.98em;
-            color: var(--text-secondary);
-            margin-bottom: 24px;
-            max-width: 850px;
-        }
-        .project-card p strong { color: var(--text-primary); font-weight: 600; }
-        .project-links { display: flex; flex-wrap: wrap; gap: 10px; }
-        .project-links a {
-            display: inline-flex; align-items: center; gap: 6px;
-            padding: 9px 18px;
-            border-radius: 6px;
-            text-decoration: none;
-            font-size: 0.85em;
-            font-weight: 600;
-            transition: all 0.2s ease;
-            background: var(--accent-color);
-            color: var(--bg-color);
-        }
-        .project-links a:hover { background: #00bce0; }
-        .project-links a.secondary {
-            background: transparent;
-            border: 1px solid var(--border-color);
-            color: var(--text-primary);
-        }
-        .project-links a.secondary:hover {
-            border-color: var(--accent-color);
-            color: var(--accent-color);
-        }
+  /* SECTION COMMON */
+  section { padding: 90px 0; border-top: 1px solid var(--line); }
+  .sec-label {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.72rem;
+    letter-spacing: 2.5px;
+    color: var(--cyan);
+    text-transform: uppercase;
+    margin-bottom: 14px;
+  }
+  .sec-title {
+    font-family: 'Anton', sans-serif;
+    font-size: clamp(2.4rem, 6vw, 4.8rem);
+    line-height: 0.95;
+    text-transform: uppercase;
+    font-weight: 400;
+    margin-bottom: 40px;
+  }
+  .grad-text {
+    background: var(--grad);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+  }
 
-        /* --- Certifications --- */
-        .cert-grid { display: grid; gap: 16px; }
-        .cert-card {
-            background: var(--surface-color);
-            border: 1px solid var(--border-color);
-            border-radius: 10px;
-            padding: 26px 30px;
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            gap: 24px;
-            transition: border-color 0.2s ease;
-        }
-        .cert-card:hover { border-color: var(--accent-color); }
-        .cert-info h3 {
-            font-size: 1.1em; font-weight: 700;
-            margin-bottom: 6px;
-        }
-        .cert-info p { font-size: 0.9em; color: var(--text-secondary); max-width: 650px; }
-        .cert-year {
-            font-size: 0.8em; font-weight: 700;
-            color: var(--accent-color);
-            white-space: nowrap;
-            padding: 6px 14px;
-            background: var(--accent-subtle);
-            border-radius: 100px;
-        }
+  /* ABOUT + STATS */
+  .about-grid {
+    display: grid;
+    grid-template-columns: 1.1fr 0.9fr;
+    gap: 50px;
+    align-items: start;
+  }
+  .about-text p {
+    color: var(--muted);
+    margin-bottom: 16px;
+    font-size: 1rem;
+  }
+  .about-text strong { color: var(--text); }
+  .stats {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 14px;
+  }
+  .stat {
+    background: linear-gradient(145deg, var(--card), #0b1221);
+    border: 1px solid var(--line);
+    border-radius: 10px;
+    padding: 22px 16px;
+  }
+  .stat .num {
+    font-family: 'Anton', sans-serif;
+    font-size: 2.6rem;
+    line-height: 1;
+    color: var(--cyan);
+  }
+  .stat .lbl {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.68rem;
+    color: var(--muted);
+    margin-top: 8px;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+  }
 
-        /* --- Contact --- */
-        .contact-box {
-            background: var(--surface-color);
-            border: 1px solid var(--border-color);
-            border-radius: 16px;
-            padding: 60px 40px;
-            text-align: center;
-            position: relative;
-            overflow: hidden;
-        }
-        .contact-box::before {
-            content: '';
-            position: absolute;
-            top: -100px; left: 50%;
-            width: 400px; height: 400px;
-            background: radial-gradient(circle, var(--accent-glow) 0%, transparent 70%);
-            transform: translateX(-50%);
-            z-index: 0;
-        }
-        .contact-box > * { position: relative; z-index: 1; }
-        .contact-box h2 { margin: 0 auto 16px; }
-        .contact-box p { margin-bottom: 36px; color: var(--text-secondary); }
-        .contact-links {
-            display: flex; gap: 14px; justify-content: center; flex-wrap: wrap;
-        }
-        .contact-links a {
-            display: inline-flex; align-items: center; gap: 8px;
-            padding: 13px 26px;
-            background: transparent;
-            border: 1px solid var(--border-color);
-            border-radius: 8px;
-            color: var(--text-primary);
-            text-decoration: none;
-            font-size: 0.9em; font-weight: 600;
-            transition: all 0.2s ease;
-        }
-        .contact-links a:hover {
-            border-color: var(--accent-color);
-            color: var(--accent-color);
-            transform: translateY(-2px);
-        }
+  /* SKILLS */
+  .skills-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 16px;
+  }
+  .skill-col {
+    background: rgba(17, 26, 46, 0.7);
+    border: 1px solid var(--line);
+    border-top: 2px solid var(--cyan);
+    border-radius: 8px;
+    padding: 20px;
+  }
+  .skill-col:nth-child(2) { border-top-color: var(--violet); }
+  .skill-col:nth-child(3) { border-top-color: var(--amber); }
+  .skill-col:nth-child(4) { border-top-color: var(--emerald); }
+  .skill-col h3 {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.78rem;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    margin-bottom: 14px;
+    color: var(--text);
+  }
+  .skill-tags { display: flex; flex-wrap: wrap; gap: 8px; }
+  .skill-tags span {
+    font-size: 0.72rem;
+    padding: 5px 10px;
+    border-radius: 4px;
+    background: rgba(148, 163, 184, 0.08);
+    border: 1px solid var(--line);
+    color: #cbd5e1;
+    font-family: 'JetBrains Mono', monospace;
+  }
 
-        /* --- Footer --- */
-        footer {
-            border-top: 1px solid var(--border-color);
-            padding: 40px 0;
-            text-align: center;
-            color: var(--text-dim);
-            font-size: 0.85em;
-        }
-        footer .footer-brand {
-            font-weight: 700;
-            color: var(--text-primary);
-            margin-bottom: 6px;
-            font-size: 1.05em;
-        }
+  /* PROJECTS */
+  .projects-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 24px;
+  }
+  .project-card {
+    background: linear-gradient(160deg, #111a2e 0%, #0a101d 100%);
+    border: 1px solid var(--line);
+    border-radius: 12px;
+    padding: 28px;
+    position: relative;
+    overflow: hidden;
+    transition: transform 0.25s, border-color 0.25s, box-shadow 0.25s;
+  }
+  .project-card::before {
+    content: "";
+    position: absolute;
+    top: 0; left: 0; right: 0;
+    height: 3px;
+    background: var(--grad);
+  }
+  .project-card:hover {
+    transform: translateY(-5px);
+    border-color: rgba(34, 211, 238, 0.45);
+    box-shadow: 0 18px 40px rgba(0, 0, 0, 0.45);
+  }
+  .proj-tag {
+    display: inline-block;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.68rem;
+    letter-spacing: 1.2px;
+    text-transform: uppercase;
+    padding: 4px 10px;
+    border-radius: 4px;
+    margin-bottom: 14px;
+    border: 1px solid rgba(245, 158, 11, 0.45);
+    color: #fcd34d;
+    background: rgba(245, 158, 11, 0.08);
+  }
+  .project-card h3 {
+    font-family: 'Anton', sans-serif;
+    font-size: 1.7rem;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    margin-bottom: 10px;
+    font-weight: 400;
+  }
+  .project-card p {
+    color: var(--muted);
+    font-size: 0.93rem;
+    margin-bottom: 18px;
+  }
+  .tech-line {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.72rem;
+    color: var(--cyan);
+    margin-bottom: 18px;
+  }
+  .proj-links { display: flex; flex-wrap: wrap; gap: 10px; }
+  .proj-links a {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.7rem;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    text-decoration: none;
+    padding: 8px 14px;
+    border-radius: 4px;
+    border: 1px solid var(--line);
+    color: var(--text);
+    transition: all 0.2s;
+  }
+  .proj-links a:hover {
+    border-color: var(--cyan);
+    color: var(--cyan);
+  }
+  .proj-links a.solid {
+    background: var(--cyan);
+    border-color: var(--cyan);
+    color: #060a12;
+    font-weight: 700;
+  }
+  .proj-links a.solid:hover { background: #06b6d4; }
 
-        /* --- Back to Top --- */
-        .back-to-top {
-            position: fixed;
-            bottom: 30px; right: 30px;
-            width: 46px; height: 46px;
-            background: var(--accent-color);
-            color: var(--bg-color);
-            border-radius: 12px;
-            display: flex; align-items: center; justify-content: center;
-            text-decoration: none;
-            font-size: 1.3em;
-            font-weight: bold;
-            box-shadow: 0 8px 24px var(--accent-glow);
-            transition: transform 0.2s ease;
-            z-index: 99;
-        }
-        .back-to-top:hover { transform: translateY(-4px); }
+  /* CERTIFICATIONS */
+  .certs-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 18px;
+  }
+  .cert-card {
+    background: rgba(17, 26, 46, 0.65);
+    border: 1px solid var(--line);
+    border-radius: 10px;
+    padding: 22px;
+  }
+  .cert-card .num {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.75rem;
+    color: var(--amber);
+    margin-bottom: 10px;
+  }
+  .cert-card h3 {
+    font-size: 1.05rem;
+    font-weight: 600;
+    margin-bottom: 8px;
+  }
+  .cert-card p { color: var(--muted); font-size: 0.86rem; }
+  .cert-org {
+    margin-top: 12px;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.68rem;
+    color: var(--cyan);
+    letter-spacing: 1px;
+    text-transform: uppercase;
+  }
 
-        /* --- Mobile --- */
-        @media (max-width: 900px) {
-            .about-grid { grid-template-columns: 1fr; }
-            .skills-grid { grid-template-columns: 1fr; }
-        }
-        @media (max-width: 640px) {
-            header { padding: 80px 0 60px; }
-            header h1 { font-size: 3em; letter-spacing: -1.5px; }
-            h2 { font-size: 1.8em; }
-            nav ul { display: none; }
-            .cert-card { flex-direction: column; align-items: flex-start; gap: 12px; }
-            .project-card { padding: 28px 24px; }
-            .back-to-top { bottom: 20px; right: 20px; width: 42px; height: 42px; }
-        }
-    </style>
+  /* CONTACT / FOOTER */
+  .contact-box {
+    text-align: center;
+    background:
+      radial-gradient(circle at 50% 0%, rgba(139, 92, 246, 0.16), transparent 60%),
+      linear-gradient(160deg, #10192b, #070b12);
+    border: 1px solid var(--line);
+    border-radius: 14px;
+    padding: 64px 30px;
+  }
+  .contact-box h2 {
+    font-family: 'Anton', sans-serif;
+    font-size: clamp(2.4rem, 6vw, 4.6rem);
+    text-transform: uppercase;
+    line-height: 0.95;
+    margin-bottom: 16px;
+    font-weight: 400;
+  }
+  .contact-box p {
+    color: var(--muted);
+    max-width: 520px;
+    margin: 0 auto 30px;
+  }
+  .contact-row {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 12px;
+  }
+  .contact-row a {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.78rem;
+    text-decoration: none;
+    padding: 12px 20px;
+    border-radius: 6px;
+    border: 1px solid var(--line);
+    color: var(--text);
+    transition: all 0.2s;
+  }
+  .contact-row a:hover {
+    border-color: var(--cyan);
+    color: var(--cyan);
+    transform: translateY(-2px);
+  }
+  footer {
+    padding: 28px 0;
+    border-top: 1px solid var(--line);
+    display: flex;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 10px;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.72rem;
+    color: var(--muted);
+  }
+
+  @media (max-width: 900px) {
+    .about-grid, .projects-grid { grid-template-columns: 1fr; }
+    .skills-grid { grid-template-columns: repeat(2, 1fr); }
+    .certs-grid { grid-template-columns: 1fr; }
+    .nav-links { gap: 14px; }
+  }
+  @media (max-width: 560px) {
+    .skills-grid { grid-template-columns: 1fr; }
+    .stats { grid-template-columns: 1fr; }
+    .status-bar { flex-direction: column; gap: 6px; align-items: flex-start; }
+  }
+</style>
 </head>
 <body>
 
-    <nav>
-        <div class="container">
-            <div class="brand">Ayat<span>.</span></div>
-            <ul>
-                <li><a href="#about">About</a></li>
-                <li><a href="#skills">Skills</a></li>
-                <li><a href="#projects">Projects</a></li>
-                <li><a href="#certifications">Certifications</a></li>
-                <li><a href="#contact">Contact</a></li>
-            </ul>
+<header class="nav">
+  <div class="nav-inner">
+    <div class="brand">AYAT // SEC.AI</div>
+    <ul class="nav-links">
+      <li><a href="#about">About</a></li>
+      <li><a href="#skills">Skills</a></li>
+      <li><a href="#projects">Projects</a></li>
+      <li><a href="#certs">Certifications</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
+  </div>
+</header>
+
+<div class="wrap">
+  <div class="status-bar">
+    <span><span class="dot"></span>Based in Pakistan</span>
+    <span>Open to Internships &amp; Collaborations</span>
+  </div>
+
+  <section class="hero" style="border-top:none; padding-top:60px;">
+    <div class="eyebrow">Cybersecurity × Generative AI</div>
+    <h1>
+      <span class="solid">AYAT</span>
+      <span class="outline">AZHAR</span>
+    </h1>
+
+    <div class="hero-sub">
+      <span class="pill cyan">Bano Qabil Graduate</span>
+      <span class="pill violet">AI &amp; Full-Stack</span>
+      <span class="pill amber">95% Phish Detection</span>
+    </div>
+
+    <div class="hero-bottom">
+      <div class="who">
+        <h4>Who am I?</h4>
+        <p>
+          Cybersecurity and Generative AI student building intelligent defense systems,
+          phishing detection tools, and automated SOC agents with Python, ML, and MITRE ATT&amp;CK.
+        </p>
+      </div>
+      <div class="hero-btns">
+        <a href="#projects" class="btn btn-primary">View Projects</a>
+        <a href="#contact" class="btn btn-ghost">Get in Touch</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ABOUT -->
+  <section id="about">
+    <div class="sec-label">01 // ABOUT</div>
+    <h2 class="sec-title">DESIGNING THE <span class="grad-text">DIGITAL FRONTIER.</span></h2>
+    <div class="about-grid">
+      <div class="about-text">
+        <p>
+          I am a <strong>Cybersecurity and Generative AI</strong> student from <strong>Bano Qabil</strong>,
+          with hands-on experience in penetration testing, vulnerability assessment, and AI model development.
+        </p>
+        <p>
+          I built <strong>PhishGuard Pro</strong>, a real-time phishing detection tool with <strong>95% accuracy</strong>
+          published on <strong>Zenodo</strong>, and deployed an <strong>AI Cybersecurity SOC Agent</strong> to the cloud.
+        </p>
+        <p>
+          My work combines Machine Learning, Deep Learning, and NLP with frameworks like
+          <strong>MITRE ATT&amp;CK</strong> to build practical, automated defense systems.
+        </p>
+      </div>
+      <div class="stats">
+        <div class="stat">
+          <div class="num">95%</div>
+          <div class="lbl">Detection Accuracy</div>
         </div>
-    </nav>
-
-    <header>
-        <div class="container">
-            <div class="hero-label">Available for Internships</div>
-            <h1>Ayat Azhar</h1>
-            <p class="subtitle">
-                Cybersecurity & Generative AI Student — building secure systems with AI and code.
-            </p>
-            <div class="hero-actions">
-                <a href="#projects" class="btn btn-primary">View My Work →</a>
-                <a href="#contact" class="btn btn-ghost">Contact Me</a>
-            </div>
+        <div class="stat">
+          <div class="num">50+</div>
+          <div class="lbl">Trusted Sites &amp; Batch URLs</div>
         </div>
-    </header>
-
-    <section id="about">
-        <div class="container">
-            <div class="section-header">
-                <div class="section-label">Introduction</div>
-                <h2>About Me</h2>
-            </div>
-            <div class="about-grid">
-                <div class="about-text">
-                    <p>
-                        I am a Cybersecurity and Generative AI student from <strong>Bano Qabil</strong>, with hands-on
-                        experience in penetration testing, vulnerability assessment, and AI model development.
-                    </p>
-                    <p>
-                        I built <strong>PhishGuard Pro</strong>, a phishing detection tool with 95% accuracy that was
-                        published on Zenodo, and deployed an <strong>AI Cybersecurity SOC Agent</strong> to the cloud.
-                        My work combines Machine Learning, Deep Learning, and NLP with frameworks like
-                        <strong>MITRE ATT&CK</strong> to build intelligent, automated defense systems.
-                    </p>
-                </div>
-                <div class="about-stats">
-                    <div class="stat-card">
-                        <div class="stat-label">Projects Built</div>
-                        <div class="stat-value">2+</div>
-                    </div>
-                    <div class="stat-card">
-                        <div class="stat-label">Accuracy (PhishGuard)</div>
-                        <div class="stat-value">95%</div>
-                    </div>
-                    <div class="stat-card">
-                        <div class="stat-label">Courses Completed</div>
-                        <div class="stat-value">3</div>
-                    </div>
-                    <div class="stat-card">
-                        <div class="stat-label">Internship</div>
-                        <div class="stat-value">Active</div>
-                    </div>
-                </div>
-            </div>
+        <div class="stat">
+          <div class="num">3+</div>
+          <div class="lbl">Certifications</div>
         </div>
-    </section>
+      </div>
+    </div>
+  </section>
 
-    <section id="skills">
-        <div class="container">
-            <div class="section-header">
-                <div class="section-label">Expertise</div>
-                <h2>Skills & Technologies</h2>
-            </div>
-            <div class="skills-grid">
-                <div class="skill-column">
-                    <h3>Security</h3>
-                    <ul>
-                        <li>Penetration Testing</li>
-                        <li>Vulnerability Assessment</li>
-                        <li>Kali Linux</li>
-                        <li>OWASP ZAP</li>
-                        <li>Nmap</li>
-                        <li>Wireshark</li>
-                        <li>Metasploit</li>
-                        <li>MITRE ATT&CK</li>
-                    </ul>
-                </div>
-                <div class="skill-column">
-                    <h3>AI & Machine Learning</h3>
-                    <ul>
-                        <li>Machine Learning</li>
-                        <li>Deep Learning</li>
-                        <li>Natural Language Processing</li>
-                        <li>Large Language Models</li>
-                        <li>Prompt Engineering</li>
-                        <li>TensorFlow</li>
-                        <li>Scikit-learn</li>
-                    </ul>
-                </div>
-                <div class="skill-column">
-                    <h3>Development</h3>
-                    <ul>
-                        <li>Python</li>
-                        <li>Flask</li>
-                        <li>HTML5</li>
-                        <li>CSS3</li>
-                        <li>JavaScript</li>
-                        <li>Git & GitHub</li>
-                        <li>Railway</li>
-                    </ul>
-                </div>
-            </div>
+  <!-- SKILLS -->
+  <section id="skills">
+    <div class="sec-label">02 // WHAT I DO</div>
+    <h2 class="sec-title">SKILLS &amp; TOOLS</h2>
+    <div class="skills-grid">
+      <div class="skill-col">
+        <h3>Web &amp; Full-Stack</h3>
+        <div class="skill-tags">
+          <span>HTML5</span><span>CSS3</span><span>JavaScript</span>
+          <span>Flask</span><span>Python</span><span>REST APIs</span>
         </div>
-    </section>
-
-    <section id="projects">
-        <div class="container">
-            <div class="section-header">
-                <div class="section-label">Work</div>
-                <h2>Featured Projects</h2>
-            </div>
-
-            <div class="project-card">
-                <div class="project-number">PROJECT 01</div>
-                <h3>PhishGuard Pro — Real-Time Phishing Detection</h3>
-                <div class="project-tags">Python • SSL • DNS • WHOIS • Published on Zenodo</div>
-                <p>
-                    A Python-based tool that detects fake websites in real time with <strong>95% accuracy</strong>.
-                    It performs 16 phishing checks including typosquatting, suspicious TLDs, double-domain tricks,
-                    URL shorteners, and missing HTTPS. Includes SSL validation, DNS lookup, WHOIS lookup, HTTP header
-                    analysis, URL expansion, and batch scanning of 50+ URLs. Achieved 96% accuracy on legitimate sites
-                    and 94% on phishing sites across 100 test URLs.
-                </p>
-                <div class="project-links">
-                    <a href="https://github.com/ayatazhar1109/PhishGuard-Code" target="_blank" class="secondary">💻 Source Code</a>
-                </div>
-            </div>
-
-            <div class="project-card">
-                <div class="project-number">PROJECT 02</div>
-                <h3>AI Cybersecurity SOC Agent</h3>
-                <div class="project-tags">Python • Flask • JavaScript • MITRE ATT&CK • Railway</div>
-                <p>
-                    A full-stack web application that automates threat detection and reduces alert fatigue for
-                    SOC analysts. Uses a 5-stage AI pipeline (Log Analysis → Threat Detection → Threat Intelligence
-                    → Risk Assessment → Incident Response). Features Human-in-the-Loop architecture requiring
-                    analyst approval before blocking actions. Dashboard shows live alerts, incident summary, and
-                    MITRE ATT&CK mapping.
-                </p>
-                <div class="project-links">
-                    <a href="https://stellar-playfulness-production-58f5.up.railway.app" target="_blank">🌐 Live Demo</a>
-                    <a href="https://github.com/ayatazhar1109/soc-agent-project" target="_blank" class="secondary">💻 Source Code</a>
-                    <a href="https://www.behance.net/gallery/255480007/AI-Cybersecurity-SOC-Agent" target="_blank" class="secondary">🎨 Behance</a>
-                </div>
-            </div>
-
+      </div>
+      <div class="skill-col">
+        <h3>Cybersecurity</h3>
+        <div class="skill-tags">
+          <span>Penetration Testing</span><span>Vulnerability Assessment</span>
+          <span>Kali Linux</span><span>OWASP ZAP</span><span>Nmap</span>
+          <span>Wireshark</span><span>MITRE ATT&amp;CK</span>
         </div>
-    </section>
-
-    <section id="certifications">
-        <div class="container">
-            <div class="section-header">
-                <div class="section-label">Credentials</div>
-                <h2>Certifications</h2>
-            </div>
-            <div class="cert-grid">
-                <div class="cert-card">
-                    <div class="cert-info">
-                        <h3>Cybersecurity</h3>
-                        <p>Penetration testing, vulnerability assessment, network security, and ethical hacking. Hands-on with OWASP ZAP, Nmap, Wireshark, Metasploit, and Kali Linux.</p>
-                    </div>
-                    <div class="cert-year">Bano Qabil</div>
-                </div>
-                <div class="cert-card">
-                    <div class="cert-info">
-                        <h3>Generative AI</h3>
-                        <p>Machine Learning, Deep Learning, NLP, LLMs, prompt engineering, and AI model development using Python, TensorFlow, and Scikit-learn.</p>
-                    </div>
-                    <div class="cert-year">Bano Qabil</div>
-                </div>
-                <div class="cert-card">
-                    <div class="cert-info">
-                        <h3>Google AI Essentials</h3>
-                        <p>Foundational AI concepts, responsible AI, and practical AI applications.</p>
-                    </div>
-                    <div class="cert-year">Google & Coursera</div>
-                </div>
-            </div>
+      </div>
+      <div class="skill-col">
+        <h3>AI / ML</h3>
+        <div class="skill-tags">
+          <span>Machine Learning</span><span>Deep Learning</span>
+          <span>NLP</span><span>LLMs</span><span>Prompt Engineering</span>
+          <span>TensorFlow</span><span>Scikit-learn</span>
         </div>
-    </section>
-
-    <section id="contact">
-        <div class="container">
-            <div class="contact-box">
-                <div class="section-label">Contact</div>
-                <h2>Let's Build Something</h2>
-                <p>Open to internships, collaborations, and learning opportunities in cybersecurity and AI.</p>
-                <div class="contact-links">
-                    <a href="https://github.com/ayatazhar1109" target="_blank">GitHub</a>
-                    <a href="https://www.linkedin.com/in/ayat-azhar-146801345/" target="_blank">LinkedIn</a>
-                    <a href="https://mail.google.com/mail/?view=cm&to=ayatazhar.work@gmail.com" target="_blank">Email</a>
-                </div>
-            </div>
+      </div>
+      <div class="skill-col">
+        <h3>DevOps &amp; Cloud</h3>
+        <div class="skill-tags">
+          <span>Git &amp; GitHub</span><span>Railway</span>
+          <span>SSL / DNS / WHOIS</span><span>HTTP Analysis</span>
         </div>
-    </section>
+      </div>
+    </div>
+  </section>
 
-    <footer>
-        <div class="container">
-            <div class="footer-brand">Ayat Azhar</div>
-            <p>© 2026 Ayat Azhar | Hosted on GitHub Pages</p>
+  <!-- PROJECTS -->
+  <section id="projects">
+    <div class="sec-label">03 // SELECTED WORK</div>
+    <h2 class="sec-title">RECENT PROJECTS</h2>
+    <div class="projects-grid">
+
+      <div class="project-card">
+        <span class="proj-tag">Published on Zenodo</span>
+        <h3>PhishGuard Pro</h3>
+        <p>
+          Real-time phishing detection system with 95% accuracy. Performs 16 phishing checks
+          including typosquatting, suspicious TLDs, double domains, URL shorteners, SSL, DNS, and WHOIS.
+        </p>
+        <div class="tech-line">Python • SSL • DNS • WHOIS • Batch Scan</div>
+        <div class="proj-links">
+          <a href="https://github.com/ayatazhar1109/PhishGuard-Code" target="_blank" class="solid">Source Code</a>
         </div>
-    </footer>
+      </div>
 
-    <a href="#" class="back-to-top" aria-label="Back to top">↑</a>
+      <div class="project-card">
+        <span class="proj-tag">Cloud Deployed</span>
+        <h3>AI Cybersecurity SOC Agent</h3>
+        <p>
+          Full-stack web app automating threat detection and reducing alert fatigue.
+          Uses a 5-stage AI pipeline with Human-in-the-Loop approval and MITRE ATT&amp;CK mapping.
+        </p>
+        <div class="tech-line">Python • Flask • JavaScript • MITRE ATT&amp;CK • Railway</div>
+        <div class="proj-links">
+          <a href="https://stellar-playfulness-production-58f5.up.railway.app" target="_blank" class="solid">Live Demo</a>
+          <a href="https://github.com/ayatazhar1109/soc-agent-project" target="_blank">Source Code</a>
+          <a href="https://www.behance.net/gallery/255480007/AI-Cybersecurity-SOC-Agent" target="_blank">Behance</a>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- CERTIFICATIONS -->
+  <section id="certs">
+    <div class="sec-label">04 // RECOGNITION</div>
+    <h2 class="sec-title">CERTIFICATIONS</h2>
+    <div class="certs-grid">
+      <div class="cert-card">
+        <div class="num">01</div>
+        <h3>Cybersecurity</h3>
+        <p>Penetration testing, vulnerability assessment, network security, ethical hacking, OWASP ZAP, Nmap, Wireshark, Metasploit, Kali Linux.</p>
+        <div class="cert-org">Bano Qabil</div>
+      </div>
+      <div class="cert-card">
+        <div class="num">02</div>
+        <h3>Generative AI</h3>
+        <p>Machine Learning, Deep Learning, NLP, LLMs, prompt engineering, and AI model development using Python, TensorFlow, and Scikit-learn.</p>
+        <div class="cert-org">Bano Qabil</div>
+      </div>
+      <div class="cert-card">
+        <div class="num">03</div>
+        <h3>Google AI Essentials</h3>
+        <p>Foundational AI concepts, responsible AI, and practical AI applications.</p>
+        <div class="cert-org">Google &amp; Coursera</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CONTACT -->
+  <section id="contact">
+    <div class="contact-box">
+      <div class="sec-label">05 // GET IN TOUCH</div>
+      <h2>LET'S BUILD SOMETHING <span class="grad-text">REMARKABLE</span></h2>
+      <p>
+        Available for internships, collaborations, and security/AI projects.
+        Reach out via GitHub, LinkedIn, or email.
+      </p>
+      <div class="contact-row">
+        <a href="https://github.com/ayatazhar1109" target="_blank">GitHub</a>
+        <a href="https://www.linkedin.com/in/ayat-azhar-146801345/" target="_blank">LinkedIn</a>
+        <a href="https://mail.google.com/mail/?view=cm&to=ayatazhar1109@gmail.com" target="_blank">ayatazhar1109@gmail.com</a>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <span>© 2026 AYAT AZHAR — CYBERSECURITY &amp; AI</span>
+    <span>HOSTED ON GITHUB PAGES</span>
+  </footer>
+</div>
 
 </body>
 </html>
